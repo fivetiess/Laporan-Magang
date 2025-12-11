@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan Magang - STMIK IKMI Cirebon</title>
+
+  <!-- ====== BOOTSTRAP CSS ====== -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body { background: hsl(196, 59%, 76%); font-family: "Times New Roman", Times, serif; }
+    h1, h2, h3, p, table, td, th, .card { font-family: "Times New Roman", Times, serif; }
+
+    /* ====== HEADER ====== */
+    .header-bar {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:10px 15px;
+      border-bottom:1px solid #121212;
+      background:hsl(196, 59%, 76%);
+    }
+    .header-logos { display:flex; align-items:center; gap:8px; }
+    .header-logos img { height:50px; width:auto; object-fit:contain; }
+
+    /* ====== MENU ====== */
+    .nav-tabs { border:none; }
+    .nav-tabs .nav-link {
+      font-size:14px;
+      padding:6px 10px;
+      border:none;
+      color:#000;
+      font-family: "Times New Roman", Times, serif;
+    }
+    .nav-tabs .nav-link.active {
+      font-weight:bold;
+      border-bottom:2px solid #000;
+    }
+
+    /* ====== HOME ====== */
+    .hero { padding: 40px 15px 30px; text-align:center; }
+    .hero h1 { font-size:22px; margin-bottom:15px; }
+    .carousel-inner img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+}
+
+/* Batasi ukuran gambar di desktop */
+@media (min-width: 992px) {
+  .carousel-inner img {
+    width: 70%;
+    max-width: 700px;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+    object-fit: contain;
+  }
+}
+
+    .periode { margin-top:12px; font-size:16px; text-align:center; }
+
+    /* ====== PROFILE ====== */
+    .profile-item {
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:10px 0;
+      border-bottom:1px solid #060606;
+    }
+    .profile-item img {
+      width:50px;
+      height:64px;
+      object-fit:cover;
+      border-radius:6px;
+    }
+    .profile-info { flex:1; text-align:justify; }
+    .profile-info .label { display:inline-block; width:110px; }
+
+    /* ====== LAPORAN ====== */
+    table.laporan {
+      width:100%;
+      border-collapse:collapse;
+      margin-top:15px;
+    }
+    table.laporan th, table.laporan td {
+      border:1px solid #020202;
+      padding:8px;
+      font-size:14px;
+    }
+    table.laporan th {
+      text-align:center;
+      background-color:#6eb0e5;
+    }
+
+    /* ====== DOKUMENTASI ====== */
+    body {
+    background-color: #aee1f8;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    padding-top: 20px;
+}
+
+.judul {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h2 {
+    margin-left: 20px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    justify-items: center;
+}
+
+.card {
+    width: 220px;
+    border: 1px solid #1c3d5a;
+    border-radius: 10px;
+    background: white;
+    text-align: center;
+    padding-bottom: 10px;
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;  /* AGAR GAMBAR TIDAK ZOOM */
+    border-radius: 10px 10px 0 0;
+    background-color: #eaeaea; /* Jika gambar kecil, ada background */
+}
+
+.card p {
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+
+    /* ====== SOSMED ====== */
+    .social-icons {
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      margin-top:15px;
+    }
+    .social-icons img {
+      width:32px;
+      height:32px;
+      cursor:pointer;
+      transition:0.2s;
+    }
+    .social-icons img:hover {
+      transform:scale(1.1);
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width:768px){
+      .header-bar { flex-direction:column; align-items:flex-start; }
+      .header-logos img { height:36px; }
+      .nav-tabs { margin-top:8px; flex-wrap:wrap; }
+      .nav-tabs .nav-link { font-size:13px; }
+      table.grid td { display:block; width:100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <div class="container-fluid">
+    <div class="header-bar">
+      <div class="header-logos">
+        <img src="images/logo-disbudpar.png" alt="Logo DISBUDPAR" style="height:60px; margin-right:10px;">
+        <img src="images/logo-ikmi.png" alt="Logo STMIK IKMI" style="height:60px;">
+      </div>
+
+       <!-- Navigasi tab -->
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+      <li class="nav-item">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#home" type="button">Home</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#profile" type="button">Profile Mahasiswa</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#laporan" type="button">Laporan Harian</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#dokumentasi" type="button">Dokumentasi</button>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="container py-3">
+  <div class="tab-content mt-3">
+
+
+  <div class="container py-3">
+    <div class="tab-content mt-3">
+
+      <!-- =============== HOME =============== -->
+      <div class="tab-pane fade show active" id="home" role="tabpanel">
+        <div class="hero">
+          <h1>Laporan Harian Magang </h1> 
+          <h1>STMIK IKMI Cirebon</h1>
+          <div id="homeCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item active"><img src="images/home1.jpeg" class="d-block w-50" alt="Foto 1"></div>
+              <div class="carousel-item"><img src="images/home2.jpg" class="d-block w-50" alt="Foto 2"></div>
+              <div class="carousel-item"><img src="images/home3.jpeg" class="d-block w-50" alt="Foto 3"></div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon"></span>
+            </button>
+          </div>
+          <div class="periode">Laporan ini berisi rangkuman kegiatan magang mahasiswa STMIK IKMI Cirebon di Disbudpar Kabupaten Cirebon yang dilaksanakan pada periode 13 Oktober –13 Desember 2025. Kegiatan magang ini menjadi sarana penerapan pengetahuan akademik sekaligus pengembangan kompetensi dalam bidang Publikasi, Dekorasi, dan Dokumentasi (PDD)</div>
+        </div>
+        <div class="social-icons">
+          <a href="https://www.instagram.com/disbudparkabcirebon" target="_blank"><img src="images/logo-ig.png" alt="Instagram"></a>
+          <a href="https://www.tiktok.com/@disbudparkabcirebon" target="_blank"><img src="images/logo-tiktok.png" alt="TikTok"></a>
+        </div>
+      </div>
+
+      <!-- =============== PROFILE =============== -->
+      <div class="tab-pane fade" id="profile" role="tabpanel">
+        <h3>Daftar Profile Mahasiswa</h3>
+        <div id="profiles-list"></div>
+      </div>
+
+      <!-- =============== LAPORAN HARIAN =============== -->
+      <div class="tab-pane fade" id="laporan" role="tabpanel">
+        <h3>Laporan Harian Magang</h3>
+        <div class="table-responsive">
+          <table class="laporan" id="tabel-laporan">
+            <thead>
+    <tr>
+      <th>No</th>
+      <th>Hari</th>
+      <th>Tanggal</th>
+      <th>Kegiatan</th>
+      <th>Keterangan</th> <!-- ✅ kolom baru -->
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+        </div>
+      </div>
+
+      <!-- =============== DOKUMENTASI =============== -->
+      <div class="tab-pane fade" id="dokumentasi" role="tabpanel">
+        <h3 class="text-center">DOKUMENTASI</h3>
+        <h5>Dokumentasi Kegiatan</h5>
+        <div class="table-responsive"><table class="grid" id="grid-kegiatan"></table></div>
+        <h5 class="mt-4">Dokumentasi Hasil Kegiatan</h5>
+        <div class="table-responsive"><table class="grid" id="grid-hasil"></table></div>
+      </div>
+
+    </div>
+  </div>
+  
+
+  <!-- =============== SCRIPT JS =============== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ======== DATA PROFIL ========
+    const profiles = [
+      {
+    foto: 'images/profile1.jpeg', // ganti sesuai nama file foto di folder "images"
+    nama: 'Ainun Rohimah',
+    nim: '43230127',
+    kelas: 'SI-KIP-P4',
+    semester: '6'
+  },
+  {
+    foto: 'images/profile2.jpeg',
+    nama: 'Dwitha Febriantie',
+    nim: '43230130',
+    kelas: 'SI-KIP-P4',
+    semester: '6'
+  },
+  {
+    foto: 'images/profile3.jpeg', // pastikan nama file & huruf besar-kecil sesuai dengan yang di folder
+    nama: 'Khusnul Aliyah',
+    nim: '43230135',
+    kelas: 'SI-KIP-P4',
+    semester: '6'
+  },
+  {
+    foto: 'images/profile4.jpeg',
+    nama: 'Mohamad Ridzki',
+    nim: '43230138',
+    kelas: 'SI-KIP-P4',
+    semester: '6'
+  },
+  {
+    foto: 'images/profile5.jpeg',
+    nama: 'Yasindy Alfiyana',
+    nim: '43230168',
+    kelas: 'SI-KIP-P4',
+    semester: '6'
+  }
+];
+
+    const profilesListEl = document.getElementById('profiles-list');
+    profiles.forEach(p => {
+      const d = document.createElement('div');
+      d.className = 'profile-item';
+      d.innerHTML = `
+        <img src="${p.foto}" alt="${p.nama}" class=>
+        <div class='profile-info'>
+          <div><span class='label'>Nama :</span> ${p.nama}</div>
+          <div><span class='label'>NIM :</span> ${p.nim}</div>
+          <div><span class='label'>Kelas :</span> ${p.kelas}</div>
+          <div><span class='label'>Semester :</span> ${p.semester}</div>
+        </div>`;
+      profilesListEl.appendChild(d);
+    });
+
+    // ======== LAPORAN HARIAN ========
+    const tbody = document.querySelector('#tabel-laporan tbody');
+    const hariNames = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+    const tanggalMulai = new Date(2025, 9, 13);
+    const tanggalSelesai = new Date(2025, 11, 13);
+    const kegiatanPerTanggal = {
+      "2025-10-12": { kegiatan: "Observasi kebutuhan konten promosi sesuai agenda Disbudpar.", link: "https://drive.google.com/file/d/1B3DFAF1uIqNwn2arupgSiZo7lMvwB81J/view?usp=drivesdk" },
+      "2025-10-13": { kegiatan: "Shooting video dan pengambilan foto dokumentasi kegiatan budaya.", link: "https://drive.google.com/file/d/1fPPTYrTTPp3cdz_PGez6Ry16-RGDPVxT/view?usp=drivesdk" },
+      "2025-10-14": { kegiatan: "Editing video atau foto untuk publikasi digital.", link: "https://drive.google.com/file/d/1z6jJsaOpVdi5mKf-ZmoAdt_EKiX-Q3CN/view?usp=drive_link" },
+      "2025-10-15": { kegiatan: "Desain poster promosi event kebudayaan sesuai template Disbudpar.", link: "https://drive.google.com/file/d/14qAALcnYEYUXyv-mWFH3-73mp8a_4AjQ/view?usp=drive_link" },
+      "2025-10-16": { kegiatan: "Riset referensi konten untuk peningkatan kualitas desain promosi.", link: "https://drive.google.com/file/d/1ig3fT95-tTwb_sjaMUyUdm1Ae46l14Hd/view?usp=drive_link"},
+      "2025-10-19": { kegiatan: "Pengelolaan dan penataan arsip file foto dan video dokumentasi.", link: "https://drive.google.com/file/d/1MGEx7ET_zPxgtEZ7Kgrrh414Zuugt8dH/view?usp=drive_link" },
+      "2025-10-20": { kegiatan: "Observasi kebutuhan konten promosi sesuai agenda Disbudpar", link: "https://drive.google.com/file/d/1GTuGDYuz9fcWpZOblsWKjvG7_9HQTefw/view?usp=drivesdk" },
+      "2025-10-21": { kegiatan: "Penyusunan copywriting caption untuk konten publikasi.", link: "https://drive.google.com/file/d/1QBt6jE_z09Fx5C7EDbtf_fPL7u5tRGoK/view?usp=drivesdk" },
+      "2025-10-22": { kegiatan: "Input dan pengolahan data dokumentasi untuk penyusunan laporan magang.", link: "https://drive.google.com/file/d/1ZF5uMtSJsCjuxi2W4fnwkAfD8kw3-AGV/view?usp=drive_link" },
+      "2025-10-23": { kegiatan: "Briefing pembagian tugas konten promosi dan evaluasi mingguan.", link: "https://drive.google.com/file/d/1tbuCvDVzJx_7k_Q7lhfu1DMpaPT9IdW4/view?usp=drivesdk"},
+      "2025-10-26": { kegiatan: "Observasi kebutuhan konten promosi sesuai agenda Disbudpar.", link: "https://drive.google.com/file/d/1MfmOcWdBPd5zQjKjyGna83cpq4epLBKo/view?usp=drivesdk"},
+      "2025-10-27": { kegiatan: "Upacara Sumpah Pemuda,Shooting video pengambilan foto dokumentasi kegiatan dinas.", link: "https://drive.google.com/file/d/1SFLBKs8d6AnWLXsDP6sR311P9mz1bpE1/view?usp=drive_link"},
+      "2025-10-28": { kegiatan: "Editing video atau foto untuk publikasi digital.", link: "https://drive.google.com/file/d/1Z0lvriUS49ZIqhW-wi8j6c2JXt5VETOn/view?usp=drivesdk"},
+      "2025-10-29": { kegiatan: "Membantu tim dalam proses pengukuran aset untuk mendata dan mengecek kondisi aset milik instansi.", link: "https://drive.google.com/file/d/16JoUlbBEGpOiEOHneUlOGjQp1_ER3FSo/view?usp=drivesdk"},
+      "2025-10-30": { kegiatan: "Kegiatan studi lapangan melalui program Wisata Edukatif menggunakan Bus Katon", link: "https://drive.google.com/file/d/1LAxadssEDiLoA4imT636oqtccCzmjBpU/view?usp=drivesdk"},
+      "2025-11-02": { kegiatan: "Observasi kebutuhan konten promosi sesuai agenda Disbudpar.", link: "https://drive.google.com/file/d/1qZeginC2qm2YcHKARp_rkPr_8hla02VF/view?usp=drivesdk"},
+      "2025-11-03": { kegiatan: "Shooting video dan pengambilan foto dokumentasi kegiatan Sakola Budaya", link: "https://drive.google.com/file/d/1CoLkEEZ9vnCzp1zngUmWmVf8q81i3u4U/view?usp=drivesdk"},
+      "2025-11-04": { kegiatan: "Editing video atau foto untuk publikasi digital.", link: "https://drive.google.com/file/d/1vtlkAJsMY3_ClBGff-MbJTyqPznfhjHr/view"},
+      "2025-11-05": { kegiatan: "Riset Referensi konten untuk peningkatan kualitas desain promosi.", link: "https://drive.google.com/file/d/1hfNtlw5PxLqAO03GtD2kH9hQ0VYr_NEv/view?usp=drivesdk"},
+      "2025-11-06": { kegiatan: "Pembinaan Kepegawaian dan evaluasi mingguan.", link: "https://drive.google.com/file/d/1MIZyMxAn31U4WDxFL97drMURPeABEmH-/view?usp=drivesdk"},
+      "2025-11-09": { kegiatan: "Observasi kebutuhan konten promosi sesuai agenda Disbudpar.", link: "https://drive.google.com/file/d/1TZOalW5VOr6S-8bKk5Z7l57XaIRPeb47/view?usp=drivesdk"},
+      "2025-11-10": { kegiatan: "Membantu proses perlombaan Budaya, Membantu dokumentasi kegiatan", link: "https://drive.google.com/file/d/1KxceX7dlNt0C2svl_KeYSo4bbc-ErZM3/view?usp=drivesdk"},
+      "2025-11-11": { kegiatan: "Membantu proses perlombaan Budaya, Membantu dokumentasi kegiatan.", link: "https://drive.google.com/file/d/1hFElkYplHwMnwpOgNEjupEHCO-6mt5XH/view?usp=drivesdk"},
+      "2025-11-12": { kegiatan: "Kegiatan studi lapangan ke Desa Wisata Matangaji.", link: "https://drive.google.com/file/d/1Z6PamYvBsuUYPNE3UBw1iOSOvOW_0fS8/view?usp=drivesdk"},
+      "2025-11-13": { kegiatan: "Mendesain poster dan evaluasi mingguan.", link: "https://drive.google.com/file/d/1xRciJTlWZoOpqWnyMqVQU-Nt6cr1ZSo4/view?usp=drivesdk"},
+      "2025-11-16": { kegiatan: "Kegiatan studi lapangan ke Desa Wisata Bukit Lumpang.", link: "https://drive.google.com/file/d/1PwsLQEvB9SfkA6zitlu5Zb50hoFQNVeu/view?usp=drivesdk"},
+      "2025-11-17": { kegiatan: "Editing video atau foto untuk publikasi digital.", link: "https://drive.google.com/file/d/14-sdEQfdUCs-fj-kSVWuXFulD6WR8Mb4/view?usp=drivesdk"},
+      "2025-11-18": { kegiatan: "Penyusunan copywriting caption untuk konten publikasi.", link: "https://drive.google.com/file/d/1gaxzKRxmD6B2amLvzKkEHFRrZi688CAe/view?usp=drivesdk"},
+      "2025-11-19": { kegiatan: "Input  dan pengolahan data dokumentasi untuk penyusunan laporan magang.", link: "https://drive.google.com/file/d/1DF2iCpLgqjfH34FYtHQ29zOnewAdQ1QQ/view?usp=drivesdk"},
+      "2025-11-20": { kegiatan: "Pembinaan Kepegawaian dan evaluasi mingguan.", link: "https://drive.google.com/file/d/1ctPP3mmMNAj66squStqb1IjSa2boxW99/view?usp=drivesdk"},
+      "2025-11-23": { kegiatan: "Observasi kebutuhan konten promosi sesuai agenda Disbudpar.", link: "https://drive.google.com/file/d/14xwsQGcMh1XBYHOTv5dpZw4aKo5lhSaq/view?usp=drivesdk"},
+      "2025-11-24": { kegiatan: "Shooting video pengambilan foto dokumentasi kegiatan dinas.", link: "https://drive.google.com/file/d/1VuRnOlOw8kDVrOxRXqSj3401J93pAZWM/view?usp=drivesdk"},
+      "2025-11-25": { kegiatan: "Editing video atau foto untuk publikasi digital.", link: "https://drive.google.com/file/d/1QInPa_chukUmZWZCzHlPOAq-qOWEWkPf/view?usp=drivesdk"},
+      "2025-11-26": { kegiatan: "Riset Referensi konten untuk peningkatan kualitas desain promosi.", link: "https://drive.google.com/file/d/1ITnQR28WdPu9H4NJFpNW9_1Uggk7TiUM/view?usp=drivesdk"},
+      "2025-11-27": { kegiatan: "Pembinaan kepegawaian dan evaluasi mingguan.", link: "https://drive.google.com/file/d/1xlT3ITfp-cpCszh0jeN8LAeadxxFnccr/view?usp=drivesdk"},
+      "2025-11-30": { kegiatan: "Observasi kebutuhan konten promosi sesuai agenda Disbudpar.", link: "https://drive.google.com/file/d/1UvegznDpTf_z39LkI0GboCztsALmeW6W/view?usp=drive_link"},
+      "2025-12-01": { kegiatan: "Shooting pengambilan video dan foto dokumentasi kegiatan Dinas.", link: "https://drive.google.com/file/d/1pTjv2m05vlhrGW0Io8LQs8GzVVcMjLfB/view?usp=drive_link"},
+      "2025-12-02": { kegiatan: "Editing video atau foto untuk publikasi digital.", link: "https://drive.google.com/file/d/1qF3IV2lUTeC0a2gmL_MVkJwQocMToJDy/view?usp=drive_link"},
+      "2025-12-03": { kegiatan: "Editing E-Flyer untuk acara Cirebon Katon Festival", link: "https://drive.google.com/file/d/1a3VeeuC8qDZLAE7pJyDoXfuGb6_6YEhy/view?usp=drive_link"},
+      "2025-12-04": { kegiatan: "Pembinaan kepegawaian dan meningkatkan kinerja mingguan.", link: "https://drive.google.com/file/d/1YOkFgpDZWSLlsRfKg_0TqUQdSmq19YqN/view?usp=drive_link"},
+      "2025-12-07": { kegiatan: "Observasi kebutuhan konten promosi sesuai agenda Disbudpar", link: "https://drive.google.com/file/d/1X1F9ENmk4nYoQs5sKdLtUqSVIwdhpIzo/view?usp=drive_link"},
+      "2025-12-08": { kegiatan: "Shooting pengambilan video atau foto dokumentasi kegiatan Dinas.", link: "https://drive.google.com/file/d/1IehGq_CqG1XbJXFQ2TXcW2l9z23xKtSx/view?usp=drive_link"},
+      "2025-12-09": { kegiatan: "Editing video atau foto untuk publikasi digital.", link: "https://drive.google.com/file/d/1jWEVum3T5adLT4FF4iEnzhvUIScJQ3ce/view?usp=drive_link"},
+      "2025-12-10": { kegiatan: "Pembuatan sistem laporan berbasis Web", link: "https://drive.google.com/file/d/1Qf0jhVMfJM0EOQXyE7lWtmL6bw_O7Ec5/view?usp=drive_link"},
+      "2025-12-11": { kegiatan: "Pembinaan kepegawaian dan meningkatkan kinerja mingguan.", link: "https://drive.google.com/file/d/1gjJp4qG5e-yMh_XiTgD7YDZa4ttnfqPQ/view?usp=drive_link"},
+
+    };
+    let no = 1;
+    let tanggal = new Date(tanggalMulai);
+    while (tanggal <= tanggalSelesai) {
+      const hari = tanggal.getDay();
+      if (hari !== 0 && hari !== 6) {
+        const tr = document.createElement('tr');
+        const tanggalFormatted = tanggal.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+        const key = tanggal.toISOString().split('T')[0];
+        const data = kegiatanPerTanggal[key];
+        const kegiatan = data ? data.kegiatan : "";
+        const link = data && data.link ? `<a href="${data.link}" target="_blank">Lihat</a>` : "";
+        tr.innerHTML = `
+          <td>${no}</td>
+          <td>${hariNames[hari]}</td>
+          <td>${tanggalFormatted}</td>
+          <td>${kegiatan}</td>
+          <td>${link}</td>
+        `;
+
+        tbody.appendChild(tr);
+        no++;
+      }
+      tanggal.setDate(tanggal.getDate() + 1);
+    }
+
+    // ======== DOKUMENTASI ========
+    function buildDokumentasi(containerId, prefix) {
+      const container = document.getElementById(containerId);
+      const totalFoto = 5; // ubah sesuai jumlah foto
+      
+      for (let i = 1; i <= totalFoto; i++) {
+
+    const td = document.createElement('td');
+
+    td.innerHTML = `
+      <div class="card">
+        <img src="images/${prefix.toLowerCase()}-${i}.jpg" alt="${prefix} ${i}">
+        <p>${prefix.replace("_", " ")} ${i}</p>
+      </div>
+    `;
+
+    container.appendChild(td);
+  }
+}
+
+    buildDokumentasi('grid-kegiatan', 'Kegiatan');
+    buildDokumentasi('grid-hasil', 'Hasil');
+  </script>
+</body>
+</html>
